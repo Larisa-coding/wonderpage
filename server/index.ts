@@ -18,6 +18,7 @@ await migrateAndSeed(db, new Date().toISOString());
 
 const secureFlag = process.env.SECURE_COOKIES;
 const secureCookies = secureFlag === "0" || secureFlag === "false" ? false : true;
+const adminPassword = process.env.ADMIN_PASSWORD?.trim() || "admin2027";
 const app = createApp({
   db,
   files: diskBlobStore(resolve(dataDir, "uploads")),
@@ -25,7 +26,7 @@ const app = createApp({
   secureCookies,
   getIp: (c) => getConnInfo(c).remote.address ?? "unknown",
   env: {
-    adminPassword: process.env.ADMIN_PASSWORD,
+    adminPassword,
     publicSiteUrl: process.env.PUBLIC_SITE_URL?.trim() || "",
     seedContacts: {
       telegram: process.env.TELEGRAM_CONTACT || "",
@@ -46,5 +47,5 @@ serve({ fetch: app.fetch, port, hostname }, (info) => {
   console.log(`WonderPage http://${hostname}:${info.port}`);
   console.log(`Database ${dbPath}`);
   console.log(distReady ? "Site files from dist" : "dist/index.html is missing; API only");
-  console.log(`Admin password ${process.env.ADMIN_PASSWORD?.trim() ? "is set" : "is NOT set"}`);
+  console.log(process.env.ADMIN_PASSWORD?.trim() ? "Admin password from environment" : "Admin password from built-in default");
 });
