@@ -13,5 +13,5 @@
     "types": ["@cloudflare/workers-types"]
   },
   "include": ["worker/**/*.ts", "server/**/*.ts", "shared/**/*.ts"],
-  "exclude": ["server/index.ts", "server/sqlite.ts", "server/disk.ts", "server/env.ts"]
+  "exclude": ["server/index.ts", "server/sqlite.ts", "server/disk.ts", "server/env.ts", "server/static.ts"]
 }
