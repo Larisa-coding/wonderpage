@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Manrope", ui-sans-serif, sans-serif;
+  --font-display: "Cormorant Garamond", ui-serif, serif;
+  --color-navy: #10172b;
+  --color-deep: #172541;
+  --color-royal: #24395f;
+  --color-gold: #e5c27a;
+  --color-gold-deep: #cba35a;
+  --color-snow: #f7f8fc;
+  --color-ice: #c9ddf7;
+  --color-lavender: #d8c8f3;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(900px 420px at 100% -10%, rgba(229, 194, 122, 0.16), transparent 55%),
+    radial-gradient(700px 480px at -10% 10%, rgba(36, 57, 95, 0.85), transparent 50%),
+    #10172b;
+  color: #f7f8fc;
+  font-family: var(--font-sans);
+}
+
+body,
+#root {
+  overflow-x: clip;
+}
+
+::selection {
+  background: #e5c27a;
+  color: #10172b;
+}
+
+:focus-visible {
+  outline: 2px solid #e5c27a;
+  outline-offset: 3px;
+}
+
+.glass {
+  background: rgba(23, 37, 65, 0.78);
+  border: 1px solid rgba(229, 194, 122, 0.22);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+}
+
+.kicker {
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  color: #e5c27a;
+}
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.hero-title {
+  animation: wp-rise 0.9s ease both;
+}
+
+.snowflake {
+  position: absolute;
+  top: -8vh;
+  border-radius: 999px;
+  background: white;
+  animation-name: wp-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.window-glow {
+  animation: wp-glow 3.6s ease-in-out infinite;
+}
+
+.lid {
+  transform-origin: top center;
+  transition: transform 0.8s ease;
+}
+
+.is-open .lid {
+  transform: rotateX(185deg);
+}
+
+.scene-in {
+  animation: wp-rise 0.45s ease both;
+}
+
+.theme-warm {
+  background-image: radial-gradient(700px 320px at 90% 0%, rgba(214, 150, 140, 0.2), transparent 60%);
+}
+
+@media (max-width: 768px) {
+  .glass {
+    backdrop-filter: none;
+    background: rgba(23, 37, 65, 0.94);
+  }
+  .snowflake:nth-child(n + 8) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hero-title,
+  .snowflake,
+  .window-glow,
+  .scene-in {
+    animation: none;
+  }
+  .snowflake {
+    display: none;
+  }
+  .lid {
+    transition: none;
+  }
+}
+
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+}
+
+.print-only {
+  display: none;
+}
+
+@keyframes wp-fall {
+  from {
+    transform: translate3d(0, -12vh, 0);
+  }
+  to {
+    transform: translate3d(0, 110vh, 0);
+  }
+}
+
+@keyframes wp-rise {
+  from {
+    transform: translateY(12px);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes wp-glow {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}

@@ -1,0 +1,7 @@
+# Used by `wrangler dev` later. Same variables as .env. Do not commit .dev.vars.
+ADMIN_PASSWORD=
+PUBLIC_SITE_URL=http://127.0.0.1:8787
+TELEGRAM_CONTACT=
+VK_CONTACT=
+EMAIL_CONTACT=
+PHONE_CONTACT=
