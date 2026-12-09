@@ -6,6 +6,7 @@ import { createApp } from "./app";
 import { diskBlobStore } from "./disk";
 import { loadEnvFile } from "./env";
 import { openDatabase } from "./sqlite";
+import { attachSite } from "./static";
 
 loadEnvFile(resolve(".env"));
 loadEnvFile(resolve(".dev.vars"));
@@ -35,9 +36,15 @@ const app = createApp({
   },
 });
 
+const distReady = attachSite(app, resolve("dist"));
 const port = Number(process.env.PORT || 8787);
-serve({ fetch: app.fetch, port, hostname: "127.0.0.1" }, (info) => {
-  console.log(`WonderPage API http://127.0.0.1:${info.port}`);
+if (!Number.isInteger(port) || port <= 0 || port > 65535) {
+  throw new Error("PORT must be an integer from 1 to 65535");
+}
+const hostname = "0.0.0.0";
+serve({ fetch: app.fetch, port, hostname }, (info) => {
+  console.log(`WonderPage http://${hostname}:${info.port}`);
   console.log(`Database ${dbPath}`);
+  console.log(distReady ? "Site files from dist" : "dist/index.html is missing; API only");
   console.log(`Admin password ${process.env.ADMIN_PASSWORD?.trim() ? "is set" : "is NOT set"}`);
 });
