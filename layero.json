@@ -1,0 +1,8 @@
+{
+  "$schema": "https://layero.ru/schema/layero-v2.json",
+  "framework": "generic",
+  "buildCommand": "npm run build",
+  "nodeVersion": "22",
+  "runtime": "node_web",
+  "startCommand": "node build/server.js"
+}

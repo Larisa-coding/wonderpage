@@ -1,0 +1,12 @@
+node_modules
+dist
+build
+.data
+.dev.vars
+.env
+.env.local
+.env.*.local
+.wrangler
+coverage
+*.log
+.DS_Store

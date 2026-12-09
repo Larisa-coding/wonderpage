@@ -1,0 +1,23 @@
+name = "wonderpage"
+main = "worker/index.ts"
+compatibility_date = "2026-12-01"
+
+# Placeholder. Replace database_id after you create a D1 database in your own account.
+# This file does not create the database. Do not run `wrangler deploy` until DEPLOYMENT.md is done.
+[[d1_databases]]
+binding = "DB"
+database_name = "wonderpage"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+# Optional free-tier R2 bucket for order and gift files. Leave commented until you create it.
+# [[r2_buckets]]
+# binding = "FILES"
+# bucket_name = "wonderpage-files"
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+html_handling = "auto-trailing-slash"
+run_worker_first = true
