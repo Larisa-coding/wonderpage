@@ -28,10 +28,13 @@ export function HeroArt() {
       </g>
       <path d="M520 390 V250 l28-70 28 70 v140 Z" fill="#172541" stroke="#c9ddf7" />
       <rect x="210" y="360" width="36" height="30" rx="4" fill="#10172b" stroke="#e5c27a" />
-      <g transform="translate(430 300)">
-        <rect x="8" y="46" width="120" height="78" rx="8" fill="#f7f8fc" />
-        <path className="lid" d="M8 50 L68 8 L128 50" fill="#e5c27a" />
-        <circle cx="68" cy="78" r="10" fill="#cba35a" />
+      <g transform="translate(468 250)">
+        <path d="M62 0l26 34h-12l20 28h-12l20 30H20l20-30H28l20-28H36z" fill="#2f6b4f" />
+        <rect x="54" y="92" width="16" height="16" fill="#6b3a22" />
+        <circle cx="62" cy="4" r="5" fill="#e5c27a" />
+        <circle cx="42" cy="48" r="4" fill="#c4493a" />
+        <circle cx="84" cy="64" r="4" fill="#e5c27a" />
+        <circle cx="62" cy="80" r="4" fill="#f7f8fc" />
       </g>
     </svg>
   );

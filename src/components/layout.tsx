@@ -4,6 +4,7 @@ import { NavLink, Outlet, useLocation } from "react-router-dom";
 import { studio } from "../../shared/catalog";
 import { nav } from "../data/site";
 import { useCatalog } from "../lib/catalog";
+import { MusicToggle } from "./music-toggle";
 import { Seo } from "./seo";
 import { Snow } from "./snow";
 import { Button, Container } from "./ui";
@@ -44,7 +45,8 @@ export function SiteLayout() {
             ))}
           </nav>
           <div className="flex items-center gap-2">
-            <Button to="/order" className="hidden sm:inline-flex">
+            <MusicToggle />
+            <Button to="/order" className="max-sm:!hidden">
               Заказать
             </Button>
             <button
@@ -73,6 +75,11 @@ export function SiteLayout() {
             </Container>
           </nav>
         ) : null}
+        <div className="garland" aria-hidden="true">
+          {Array.from({ length: 28 }, (_, index) => (
+            <i key={index} style={{ animationDelay: `${(index % 5) * 0.18}s` }} />
+          ))}
+        </div>
       </header>
       <main id="content">
         <Outlet />

@@ -80,10 +80,10 @@ export function MemoryMatch({ onComplete }: { onComplete: (score: number) => voi
               key={card.key}
               type="button"
               aria-label={shown ? card.label : "Закрытая карточка"}
-              className="grid h-16 place-items-center rounded-2xl border border-white/10 bg-deep text-2xl"
+              className={`grid h-20 place-items-center rounded-2xl border text-3xl sm:h-24 ${matched.includes(card.id) ? "border-gold bg-gold/15" : "border-white/10 bg-deep"}`}
               onClick={() => handleFlip(card.key, card.id)}
             >
-              {shown ? card.emoji : "·"}
+              {shown ? card.emoji : <span className="text-gold/70" aria-hidden="true">❄</span>}
             </button>
           );
         })}
@@ -171,14 +171,15 @@ export function SnowCatch({ onComplete }: { onComplete: (score: number) => void 
             <button
               key={flake.id}
               type="button"
-              className="absolute top-3 text-2xl"
-              style={{ left: `${flake.x}%` }}
+              className="snow-flake absolute top-2 text-3xl"
+              style={{ left: `${flake.x}%`, animationDuration: `${2.4 + (flake.x % 7) * 0.18}s` }}
               aria-label="Снежинка"
               onClick={() => {
                 scoreRef.current += 1;
                 setScore(scoreRef.current);
                 setFlakes((current) => current.filter((item) => item.id !== flake.id));
               }}
+              onAnimationEnd={() => setFlakes((current) => current.filter((item) => item.id !== flake.id))}
             >
               ❄️
             </button>
@@ -243,23 +244,30 @@ export function ChoiceQuiz({ questions }: { questions: QuizQuestion[] }) {
   const correct = question.choices.find((choice) => choice.id === question.answerId);
   return (
     <div>
-      <p className="text-sm text-ice">Вопрос {index + 1} из {questions.length}</p>
+      <div className="h-1.5 overflow-hidden rounded-full bg-white/10" aria-hidden="true">
+        <div className="h-full bg-gold" style={{ width: `${(index / questions.length) * 100}%` }} />
+      </div>
+      <p className="mt-3 text-sm text-gold">Вопрос {index + 1} из {questions.length} · счёт {score}</p>
       <h3 className="mt-2 text-xl">{question.prompt}</h3>
       <div className="mt-3 grid gap-2">
-        {question.choices.map((choice) => (
-          <button
-            key={choice.id}
-            type="button"
-            disabled={picked !== null}
-            className="rounded-2xl border border-white/10 px-4 py-3 text-left disabled:opacity-80"
-            onClick={() => {
-              setPicked(choice.id);
-              if (choice.id === question.answerId && question.scored !== false) setScore((value) => value + 1);
-            }}
-          >
-            {choice.label}
-          </button>
-        ))}
+        {question.choices.map((choice) => {
+          const marked = picked !== null && choice.id === question.answerId;
+          const missed = picked === choice.id && choice.id !== question.answerId;
+          return (
+            <button
+              key={choice.id}
+              type="button"
+              disabled={picked !== null}
+              className={`rounded-2xl border px-4 py-3 text-left disabled:opacity-90 ${marked ? "border-gold bg-gold/15" : missed ? "border-white/20 opacity-60" : "border-white/10 hover:border-gold/50"}`}
+              onClick={() => {
+                setPicked(choice.id);
+                if (choice.id === question.answerId && question.scored !== false) setScore((value) => value + 1);
+              }}
+            >
+              {choice.label}
+            </button>
+          );
+        })}
       </div>
       {picked ? (
         <div className="mt-3" role="status">

@@ -74,7 +74,7 @@ function SoundBar({ data }: { data: GiftData }) {
             void playJingle();
           }}
         >
-          Короткая мелодия браузера
+          Jingle Bells
         </Button>
       ) : null}
       {canSpeak() ? (
@@ -115,141 +115,114 @@ function RealMedia({ data, mediaBase }: Props) {
 }
 
 function LetterExperience({ data, mediaBase, storageKey }: Props) {
-  const [opened, setOpened] = useState(false);
-  const [step, setStep] = useState<"memory" | "snow" | "riddle" | "done">("memory");
-  const [scores, setScores] = useState<number[]>([]);
   const questions = data.content.quiz ?? [];
+  const games = [
+    { id: "memory", label: "Пары" },
+    { id: "snow", label: "Снежинки" },
+    ...(questions.length ? [{ id: "riddle", label: "Загадки" }] : []),
+  ] as const;
+  const [game, setGame] = useState<(typeof games)[number]["id"]>("memory");
+  const [scores, setScores] = useState<Partial<Record<string, number>>>({});
+  const finished = games.every((item) => scores[item.id] !== undefined);
+  const mark = (id: string, score: number) => setScores((current) => ({ ...current, [id]: score }));
   return (
-    <div>
-      <button
-        type="button"
-        className={`glass relative mx-auto mt-8 block w-full max-w-md rounded-3xl p-8 text-left ${opened ? "is-open" : ""}`}
-        aria-expanded={opened}
-        onClick={() => setOpened(true)}
-      >
-        <span className="lid absolute inset-x-0 top-0 h-16 rounded-t-3xl bg-gold/30" aria-hidden="true" />
-        <p className="kicker pt-10">Конверт</p>
-        <p className="display text-4xl">Для {data.recipient.name}</p>
-        <p className="mt-2 text-ice">{opened ? "Письмо открыто." : "Нажми, чтобы открыть конверт."}</p>
-      </button>
-      {opened ? (
-        <div className="scene-in mx-auto mt-6 max-w-2xl">
-          {lines(data.content.letter || data.content.message).map((line) => (
-            <p key={line} className="mt-3 text-lg leading-relaxed">
-              {line}
-            </p>
+    <div className="mx-auto mt-8 max-w-2xl">
+      <section className="glass rounded-3xl p-6">
+        <h2 className="display text-4xl">Игры</h2>
+        <p className="mt-2 text-ice">Можно переключаться между играми, не дожидаясь финала.</p>
+        <div className="mt-4 flex flex-wrap gap-2" role="tablist" aria-label="Игры">
+          {games.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              role="tab"
+              aria-selected={game === item.id}
+              className={`rounded-full px-4 py-2 text-sm ${game === item.id ? "bg-gold text-navy" : "border border-white/15 text-ice"}`}
+              onClick={() => setGame(item.id)}
+            >
+              {item.label}
+              {scores[item.id] !== undefined ? " · готово" : ""}
+            </button>
           ))}
-          {data.content.goodDeeds?.length ? (
-            <section className="mt-8">
-              <h2 className="display text-3xl">Книга добрых дел</h2>
-              <ul className="mt-3 grid gap-2">
-                {data.content.goodDeeds.map((item) => (
-                  <li key={item} className="rounded-2xl border border-white/10 px-4 py-3">
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ) : null}
-          <section className="mt-8">
-            <h2 className="display text-3xl">Три игры</h2>
-            <p className="mt-2 text-sm text-ice">Видео в этом примере не записано, поэтому плеера нет.</p>
-            {step === "memory" ? (
-              <div className="mt-4">
-                <h3 className="text-lg">Пары</h3>
-                <MemoryMatch
-                  onComplete={(score) => {
-                    setScores((current) => [...current, score]);
-                    setStep("snow");
-                  }}
-                />
-              </div>
-            ) : null}
-            {step === "snow" ? (
-              <div className="mt-4">
-                <h3 className="text-lg">Снежинки</h3>
-                <SnowCatch
-                  onComplete={(score) => {
-                    setScores((current) => [...current, score]);
-                    setStep(questions.length ? "riddle" : "done");
-                  }}
-                />
-              </div>
-            ) : null}
-            {step === "riddle" && questions.length ? (
-              <div className="mt-4">
-                <h3 className="text-lg">Загадки</h3>
-                <RiddleGame
-                  questions={questions}
-                  onComplete={(score) => {
-                    setScores((current) => [...current, score]);
-                    setStep("done");
-                  }}
-                />
-              </div>
-            ) : null}
-            {step === "done" ? (
-              <div className="scene-in mt-4 rounded-3xl border border-gold/30 p-5">
-                <h3 className="display text-4xl">{data.content.finale?.title || data.content.certificateTitle || "Сертификат"}</h3>
-                <p className="mt-2">{data.content.finale?.certificate || `${data.recipient.name} — ${data.content.certificateTitle ?? "помощница резиденции"}.`}</p>
-                <p className="mt-2 text-ice">{data.content.finale?.wish}</p>
-                <p className="mt-2 text-sm text-ice">Игры пройдены. Очки этапов: {scores.join(", ") || "—"}.</p>
-                {data.content.secretNote ? <p className="mt-4 rounded-2xl bg-navy/60 p-4">{data.content.secretNote}</p> : null}
-              </div>
-            ) : null}
-          </section>
-          {data.content.parentMessage ? <p className="mt-8 text-sm text-ice">{data.content.parentMessage}</p> : null}
-          <PhotoGrid data={data} mediaBase={mediaBase} storageKey={storageKey} />
-          <RealMedia data={data} mediaBase={mediaBase} storageKey={storageKey} />
+        </div>
+        <div className="mt-4" role="tabpanel">
+          {game === "memory" ? <MemoryMatch key="memory" onComplete={(score) => mark("memory", score)} /> : null}
+          {game === "snow" ? <SnowCatch key="snow" onComplete={(score) => mark("snow", score)} /> : null}
+          {game === "riddle" ? <RiddleGame key="riddle" questions={questions} onComplete={(score) => mark("riddle", score)} /> : null}
+        </div>
+      </section>
+      {finished ? (
+        <div className="scene-in mt-6 rounded-3xl border border-gold/30 p-5">
+          <h3 className="display text-4xl">{data.content.finale?.title || data.content.certificateTitle || "Сертификат"}</h3>
+          <p className="mt-2">{data.content.finale?.certificate || `${data.recipient.name} — ${data.content.certificateTitle ?? "помощница резиденции"}.`}</p>
+          <p className="mt-2 text-ice">{data.content.finale?.wish}</p>
+          <p className="mt-2 text-sm text-ice">Игры пройдены. Очки: {games.map((item) => scores[item.id]).join(", ")}.</p>
+          {data.content.secretNote ? <p className="mt-4 rounded-2xl bg-navy/60 p-4">{data.content.secretNote}</p> : null}
         </div>
       ) : null}
+      <article className="mt-8">
+        {lines(data.content.letter || data.content.message).map((line) => (
+          <p key={line} className="mt-3 text-lg leading-relaxed">
+            {line}
+          </p>
+        ))}
+      </article>
+      {data.content.goodDeeds?.length ? (
+        <section className="mt-8">
+          <h2 className="display text-3xl">Книга добрых дел</h2>
+          <ul className="mt-3 grid gap-2">
+            {data.content.goodDeeds.map((item) => (
+              <li key={item} className="rounded-2xl border border-white/10 px-4 py-3">
+                {item}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+      {data.content.parentMessage ? <p className="mt-8 text-sm text-ice">{data.content.parentMessage}</p> : null}
+      <PhotoGrid data={data} mediaBase={mediaBase} storageKey={storageKey} />
+      <RealMedia data={data} mediaBase={mediaBase} storageKey={storageKey} />
     </div>
   );
 }
 
 function StoryExperience({ data, mediaBase, storageKey }: Props) {
-  const [open, setOpen] = useState(false);
-  const tone = data.template === "friends-gift" ? "Шкатулка для своих" : data.template === "family-greeting" ? "Семейная шкатулка" : "Шкатулка";
+  const tone = data.template === "friends-gift" ? "Вечер для своих" : data.template === "family-greeting" ? "Семейный стол" : "История для двоих";
   return (
     <div className="mx-auto max-w-2xl">
-      <button type="button" className={`glass mt-8 w-full rounded-3xl p-8 text-left ${open ? "is-open" : ""}`} aria-expanded={open} onClick={() => setOpen(true)}>
-        <p className="kicker">{tone}</p>
-        <p className="display text-4xl">{open ? "Открыто" : "Нажми, чтобы открыть"}</p>
-      </button>
-      {open ? (
-        <div className="scene-in mt-6">
-          <p className="text-lg">{data.content.message}</p>
-          {data.content.letter ? lines(data.content.letter).map((line) => <p key={line} className="mt-3 leading-relaxed">{line}</p>) : null}
-          {data.content.reasons?.length ? (
-            <ol className="mt-6 grid gap-2">
-              {data.content.reasons.map((reason, index) => (
-                <li key={reason} className="rounded-2xl border border-white/10 px-4 py-3">
-                  <span className="text-gold">{index + 1}. </span>
-                  {reason}
-                </li>
-              ))}
-            </ol>
-          ) : null}
-          <PhotoGrid data={data} mediaBase={mediaBase} storageKey={storageKey} />
-          {data.content.quiz?.length ? (
-            <section className="mt-8">
-              <h2 className="display text-3xl">Квиз</h2>
-              <div className="mt-3">
-                <ChoiceQuiz questions={data.content.quiz} />
-              </div>
-            </section>
-          ) : null}
-          <RealMedia data={data} mediaBase={mediaBase} storageKey={storageKey} />
-          {data.content.finale ? (
-            <section className="mt-8 rounded-3xl border border-gold/30 p-5">
-              <h2 className="display text-4xl">{data.content.finale.title}</h2>
-              {data.content.finale.invitation ? <p className="mt-2">{data.content.finale.invitation}</p> : null}
-              {data.content.finale.wish ? <p className="mt-2 text-lg">{data.content.finale.wish}</p> : null}
-              {data.content.finale.secret ? <p className="mt-3 text-ice">{data.content.finale.secret}</p> : null}
-            </section>
-          ) : null}
-        </div>
+      {data.content.quiz?.length ? (
+        <section className="glass mt-8 rounded-3xl p-6">
+          <p className="kicker">{tone}</p>
+          <h2 className="display mt-2 text-4xl">Квиз</h2>
+          <div className="mt-4">
+            <ChoiceQuiz questions={data.content.quiz} />
+          </div>
+        </section>
       ) : null}
+      <div className="mt-8">
+        <p className="text-lg">{data.content.message}</p>
+        {data.content.letter ? lines(data.content.letter).map((line) => <p key={line} className="mt-3 leading-relaxed">{line}</p>) : null}
+        {data.content.reasons?.length ? (
+          <ol className="mt-6 grid gap-2">
+            {data.content.reasons.map((reason, index) => (
+              <li key={reason} className="rounded-2xl border border-white/10 px-4 py-3">
+                <span className="text-gold">{index + 1}. </span>
+                {reason}
+              </li>
+            ))}
+          </ol>
+        ) : null}
+        <PhotoGrid data={data} mediaBase={mediaBase} storageKey={storageKey} />
+        <RealMedia data={data} mediaBase={mediaBase} storageKey={storageKey} />
+        {data.content.finale ? (
+          <section className="mt-8 rounded-3xl border border-gold/30 p-5">
+            <h2 className="display text-4xl">{data.content.finale.title}</h2>
+            {data.content.finale.invitation ? <p className="mt-2">{data.content.finale.invitation}</p> : null}
+            {data.content.finale.wish ? <p className="mt-2 text-lg">{data.content.finale.wish}</p> : null}
+            {data.content.finale.secret ? <p className="mt-3 text-ice">{data.content.finale.secret}</p> : null}
+          </section>
+        ) : null}
+      </div>
     </div>
   );
 }
@@ -410,7 +383,7 @@ function QuizExperience({ data, storageKey }: Props) {
     () => (data.content.rounds ?? []).flatMap((round) => round.questions.map((question) => ({ ...question, round: round.title }))),
     [data.content.rounds],
   );
-  const [mode, setMode] = useState<"pick" | "host" | "solo">("pick");
+  const [mode, setMode] = useState<"pick" | "host" | "solo">("solo");
   const [teams, setTeams] = useState("Река\nЛампа");
   const [index, setIndex] = useState(0);
   const [scores, setScores] = useState<number[]>([]);
@@ -468,8 +441,8 @@ function QuizExperience({ data, storageKey }: Props) {
         ) : (
           <p className="mt-3 text-lg">Соло: {soloScore} из {questions.length}</p>
         )}
-        <Button className="mt-4" variant="ghost" onClick={() => { setIndex(0); setSoloScore(0); setMode("pick"); }}>
-          Сначала
+        <Button className="mt-4" variant="ghost" onClick={() => { setIndex(0); setSoloScore(0); setPicked(null); setMode("solo"); }}>
+          Ещё раз
         </Button>
       </div>
     );
@@ -479,8 +452,24 @@ function QuizExperience({ data, storageKey }: Props) {
     <section className="mx-auto mt-8 max-w-xl">
       <p className="text-sm text-gold">{question.round}</p>
       <p className="text-sm text-ice">
-        Вопрос {index + 1} из {questions.length}. Таймер: {left} с. Общей синхронизации нет.
+        Вопрос {index + 1} из {questions.length}. Таймер: {left} с.
       </p>
+      {mode === "solo" ? (
+        <button
+          type="button"
+          className="mt-2 text-sm text-gold"
+          onClick={() => {
+            setScores((names.length ? names : ["Команда"]).map(() => 0));
+            setMode("host");
+          }}
+        >
+          Вести зал
+        </button>
+      ) : (
+        <button type="button" className="mt-2 text-sm text-gold" onClick={() => setMode("pick")}>
+          Команды
+        </button>
+      )}
       <h2 className="mt-2 text-2xl">{question.prompt}</h2>
       {mode === "host" ? (
         <HostAnswers key={question.id} question={question} names={names.length ? names : ["Команда"]} scores={scores} setScores={setScores} onNext={() => setIndex((value) => value + 1)} />

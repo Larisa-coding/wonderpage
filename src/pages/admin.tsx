@@ -580,7 +580,7 @@ function Editor() {
             </select>
           </Field>
           <label className="flex items-center gap-3 text-sm"><input type="checkbox" checked={Boolean(data.settings.snow)} onChange={(event) => change({ ...data, settings: { ...data.settings, snow: event.target.checked } })} />Снег</label>
-          <label className="flex items-center gap-3 text-sm"><input type="checkbox" checked={Boolean(data.settings.music)} onChange={(event) => change({ ...data, settings: { ...data.settings, music: event.target.checked } })} />Кнопка мелодии браузера</label>
+          <label className="flex items-center gap-3 text-sm"><input type="checkbox" checked={Boolean(data.settings.music)} onChange={(event) => change({ ...data, settings: { ...data.settings, music: event.target.checked } })} />Кнопка Jingle Bells на странице</label>
         </div>
       </div>
       <div className="mt-6 flex flex-wrap gap-3">
