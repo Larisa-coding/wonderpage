@@ -59,8 +59,9 @@ export function createApp(deps: AppDeps) {
 
   app.get("/api/health", (c) => c.json({ ok: true, db: true, adminConfigured: Boolean(deps.env.adminPassword?.trim()) }));
   app.get("/api/config", (c) => guard(c, async () => c.json(await publicConfig(deps))));
-  app.get("/sitemap.xml", (c) => c.text(sitemapXml(deps.env.publicSiteUrl), 200, { "Content-Type": "application/xml; charset=utf-8" }));
-  app.get("/robots.txt", (c) => c.text(robotsTxt(deps.env.publicSiteUrl), 200, { "Content-Type": "text/plain; charset=utf-8" }));
+  const originOf = (c: AppContext) => deps.env.publicSiteUrl || new URL(c.req.url).origin;
+  app.get("/sitemap.xml", (c) => c.text(sitemapXml(originOf(c)), 200, { "Content-Type": "application/xml; charset=utf-8" }));
+  app.get("/robots.txt", (c) => c.text(robotsTxt(originOf(c)), 200, { "Content-Type": "text/plain; charset=utf-8" }));
 
   app.post("/api/orders", (c) => guard(c, async () => c.json({ order: await createOrder(deps, await readJson(c)) }, 201)));
   app.post("/api/orders/:id/files", (c) =>

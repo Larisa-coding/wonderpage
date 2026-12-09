@@ -5,7 +5,7 @@ import reactRefresh from "eslint-plugin-react-refresh";
 
 export default tseslint.config(
   {
-    ignores: ["dist/**", "node_modules/**", ".wrangler/**", ".data/**", "coverage/**"],
+    ignores: ["dist/**", "build/**", "node_modules/**", ".wrangler/**", ".data/**", "coverage/**"],
   },
   js.configs.recommended,
   ...tseslint.configs.recommended,

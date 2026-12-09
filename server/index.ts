@@ -26,7 +26,7 @@ const app = createApp({
   getIp: (c) => getConnInfo(c).remote.address ?? "unknown",
   env: {
     adminPassword: process.env.ADMIN_PASSWORD,
-    publicSiteUrl: process.env.PUBLIC_SITE_URL || "http://127.0.0.1:5173",
+    publicSiteUrl: process.env.PUBLIC_SITE_URL?.trim() || "",
     seedContacts: {
       telegram: process.env.TELEGRAM_CONTACT || "",
       vk: process.env.VK_CONTACT || "",

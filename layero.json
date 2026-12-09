@@ -1,9 +1,8 @@
 {
   "$schema": "https://layero.ru/schema/layero-v2.json",
-  "framework": "vite",
+  "framework": "generic",
   "buildCommand": "npm run build",
-  "outputDirectory": "dist",
   "nodeVersion": "22",
   "runtime": "node_web",
-  "startCommand": "npm start"
+  "startCommand": "node build/server.js"
 }
