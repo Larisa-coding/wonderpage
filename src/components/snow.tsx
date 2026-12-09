@@ -3,7 +3,7 @@ import { useMemo } from "react";
 export function Snow() {
   const flakes = useMemo(
     () =>
-      Array.from({ length: 16 }, (_, index) => ({
+      Array.from({ length: 28 }, (_, index) => ({
         id: index,
         left: `${(index * 17) % 100}%`,
         delay: `${(index % 8) * 0.8}s`,

@@ -93,6 +93,44 @@ body,
   animation: wp-rise 0.45s ease both;
 }
 
+.garland {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 12px 8px;
+  pointer-events: none;
+}
+
+.garland i {
+  width: 10px;
+  height: 14px;
+  border-radius: 0 0 8px 8px;
+  background: #e5c27a;
+  box-shadow: 0 0 10px #e5c27a;
+  animation: wp-bulb 1.4s ease-in-out infinite;
+}
+
+.garland i:nth-child(3n) {
+  background: #f7f8fc;
+  box-shadow: 0 0 10px #f7f8fc;
+}
+
+.garland i:nth-child(3n + 1) {
+  background: #c4493a;
+  box-shadow: 0 0 10px #c4493a;
+}
+
+.garland i:nth-child(3n + 2) {
+  background: #2f6b4f;
+  box-shadow: 0 0 10px #2f6b4f;
+}
+
+.snow-flake {
+  animation-name: flake-drop;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
 .theme-warm {
   background-image: radial-gradient(700px 320px at 90% 0%, rgba(214, 150, 140, 0.2), transparent 60%);
 }
@@ -102,7 +140,7 @@ body,
     backdrop-filter: none;
     background: rgba(23, 37, 65, 0.94);
   }
-  .snowflake:nth-child(n + 8) {
+  .snowflake:nth-child(n + 14) {
     display: none;
   }
 }
@@ -114,7 +152,9 @@ body,
   .hero-title,
   .snowflake,
   .window-glow,
-  .scene-in {
+  .scene-in,
+  .garland i,
+  .snow-flake {
     animation: none;
   }
   .snowflake {
@@ -167,5 +207,20 @@ body,
   }
   50% {
     opacity: 1;
+  }
+}
+
+@keyframes wp-bulb {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes flake-drop {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(11rem);
   }
 }

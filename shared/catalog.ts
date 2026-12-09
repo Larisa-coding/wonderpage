@@ -214,7 +214,7 @@ export type TemplateInfo = { id: string; name: string; description: string; dire
 
 export const templateCatalog: TemplateInfo[] = [
   { id: "christmas-kids", name: "Письмо Деда Мороза", description: "Конверт, письмо, добрые дела, игры и сундук.", direction: "kids" },
-  { id: "romantic-gift", name: "Подарок для любимого человека", description: "Шкатулка, история, причины, квиз и финал.", direction: "personal" },
+  { id: "romantic-gift", name: "Подарок для любимого человека", description: "Квиз, история, причины и финал.", direction: "personal" },
   { id: "family-greeting", name: "Семейное поздравление", description: "Тот же сценарий, тон для семьи.", direction: "personal" },
   { id: "friends-gift", name: "Подарок другу", description: "Тот же сценарий, тон для друзей.", direction: "personal" },
   { id: "advent-calendar", name: "Адвент", description: "12 или 24 дверцы с текстом, загадкой, заданием или сюрпризом.", direction: "kids" },
